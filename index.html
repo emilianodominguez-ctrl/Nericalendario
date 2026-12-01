@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="es" style="background-color: #2a0308;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24 Noches de Magia para Neri ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            noche: '#2a0308',
+            nocheClara: '#4a0812',
+            borgona: '#680b16',
+            oro: '#f6d365',
+            oroBrillante: '#ffebb0',
+            oroOscuro: '#b8892d',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'shake': 'shake 0.45s cubic-bezier(.36,.07,.19,.97) both',
+            'card-enter': 'cardEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 18px rgba(246, 211, 101, 0.18)' },
+              '50%': { boxShadow: '0 0 34px rgba(246, 211, 101, 0.44)' },
+            },
+            shake: {
+              '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+              '20%, 80%': { transform: 'translate3d(3px, 0, 0)' },
+              '30%, 50%, 70%': { transform: 'translate3d(-5px, 0, 0)' },
+              '40%, 60%': { transform: 'translate3d(5px, 0, 0)' },
+            },
+            cardEnter: {
+              '0%': { opacity: '0', transform: 'scale(0.92) translateY(16px)' },
+              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+            },
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Fondo rojo aplicado desde el primer milisegundo en html, body y contenedor principal */
+    html,
+    body {
+      background-color: #2a0308 !important;
+      background: radial-gradient(circle at top, #9e1424 0%, #680b16 48%, #2a0308 100%) !important;
+      color: #fff8eb !important;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-wrapper {
+      background: radial-gradient(circle at 50% 0%, rgba(158, 20, 36, 0.42), rgba(42, 3, 8, 0.92) 75%);
+      min-height: 100vh;
+    }
+
+    .starfield-bg {
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255, 243, 209, 0.75) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 28% 42%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+        radial-gradient(1px 1px at 64% 14%, rgba(246, 211, 101, 0.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 82% 33%, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
+        radial-gradient(1px 1px at 45% 78%, rgba(246, 211, 101, 0.6) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 90% 82%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+      background-size: 540px 540px;
+    }
+
+    /* Ondas de ecualizador en vivo */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .eq-bar {
+      display: inline-block;
+      width: 3px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #f6d365;
+      transform-origin: bottom;
+      transform: scaleY(0.35);
+    }
+
+    .eq-playing .eq-bar {
+      animation: eqBounce 0.8s ease-in-out infinite;
+    }
+    .eq-playing .eq-bar:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+    .eq-playing .eq-bar:nth-child(3) {
+      animation-delay: 0.34s;
+    }
+
+    /* Tarjeta estilo sobre navideño de lujo */
+    .door-card {
+      background: linear-gradient(155deg, rgba(112, 16, 29, 0.82), rgba(54, 7, 14, 0.94));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(246, 211, 101, 0.28);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .door-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(246, 211, 101, 0.16) 0%, transparent 45%, rgba(246, 211, 101, 0.09) 100%);
+      pointer-events: none;
+    }
+
+    .door-card:hover:not(.locked) {
+      transform: translateY(-6px) scale(1.02);
+      border-color: rgba(246, 211, 101, 0.85);
+      box-shadow: 0 16px 34px -8px rgba(24, 2, 5, 0.78), 0 0 26px rgba(246, 211, 101, 0.34);
+    }
+
+    .door-card.available {
+      background: linear-gradient(150deg, rgba(148, 22, 38, 0.9), rgba(74, 10, 19, 0.96));
+      border: 1px solid rgba(246, 211, 101, 0.78);
+    }
+
+    .door-card.opened {
+      background: linear-gradient(150deg, rgba(246, 211, 101, 0.22), rgba(89, 13, 24, 0.9));
+      border: 1px solid rgba(246, 211, 101, 0.6);
+    }
+
+    .door-card.locked {
+      opacity: 0.76;
+      background: linear-gradient(150deg, rgba(64, 9, 17, 0.75), rgba(38, 4, 9, 0.92));
+      border: 1px solid rgba(255, 220, 220, 0.12);
+      cursor: not-allowed;
+    }
+
+    .letter-paper {
+      background: linear-gradient(180deg, #590c17 0%, #2a0308 100%);
+      border: 1px solid rgba(246, 211, 101, 0.52);
+      box-shadow: 0 25px 65px rgba(20, 2, 5, 0.9), inset 0 0 42px rgba(246, 211, 101, 0.08);
+    }
+
+    .coupon-box {
+      background: linear-gradient(135deg, rgba(246, 211, 101, 0.18), rgba(184, 137, 45, 0.1));
+      border: 1.5px dashed rgba(246, 211, 101, 0.78);
+    }
+
+    .polaroid-frame {
+      background: linear-gradient(160deg, rgba(255, 244, 214, 0.12), rgba(66, 9, 18, 0.82));
+      border: 1px solid rgba(246, 211, 101, 0.52);
+      box-shadow: 0 14px 32px rgba(22, 2, 5, 0.6), inset 0 0 22px rgba(246, 211, 101, 0.09);
+    }
+
+    .dropzone-active {
+      border-color: #f6d365 !important;
+      background: rgba(246, 211, 101, 0.16) !important;
+      transform: scale(1.01);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #2a0308;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7a1422;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b8892d;
+    }
+  </style>
+</head>
+<body class="starfield-bg font-sans antialiased selection:bg-oro selection:text-noche" style="background-color: #2a0308; color: #fff8eb;">
+
+  <!-- Canvas de nieve suave y destellos -->
+  <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+  <canvas id="sparkleCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="app-wrapper relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-12">
+
+      <!-- Barra superior -->
+      <header class="flex flex-wrap items-center justify-between gap-3 mb-8 sm:mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-oro/30 text-xs sm:text-sm text-oroBrillante">
+          <span class="inline-block w-2 h-2 rounded-full bg-oro animate-ping"></span>
+          <span id="statusDateText">1 de Diciembre • Edición Especial</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200">
+            ✨ <span id="openedCounter" class="font-semibold text-oro">0</span> / 24 noches descubiertas
+          </div>
+
+          <!-- Botón de música súper claro y visible -->
+          <button id="musicToggleBtn" type="button" aria-label="Reproducir o pausar música de Jesse & Joy"
+            class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-gradient-to-r from-oro/25 to-amber-500/20 hover:from-oro/35 hover:to-amber-500/30 border border-oro/60 text-oroBrillante text-xs sm:text-sm font-semibold shadow-md transition cursor-pointer">
+            <span id="musicIcon">🎵</span>
+            <span id="musicLabel">Música: Jesse & Joy - Chocolate</span>
+            <span id="headerEq" class="inline-flex items-end gap-[2px] h-3.5" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </span>
+          </button>
+
+          <button id="musicPanelBtn" type="button" aria-label="Abrir controles de audio y enlaces"
+            class="px-3 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-oroBrillante text-xs font-medium transition cursor-pointer"
+            title="Controles de audio y enlaces">
+            Controles ▾
+          </button>
+        </div>
+      </header>
+
+      <!-- REPRODUCTOR MUSICAL DETALLADO (JESSE & JOY + AUDIO PERSONALIZADO) -->
+      <div id="musicPlayerBar" class="mb-7 mx-auto max-w-3xl rounded-2xl bg-nocheClara/95 border border-oro/50 p-4 sm:px-6 shadow-2xl backdrop-blur-md">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+            <button id="playerPlayPauseBtn" type="button" aria-label="Reproducir o pausar canción"
+              class="w-11 h-11 shrink-0 rounded-full bg-gradient-to-r from-oroOscuro via-oro to-amber-300 text-noche font-bold flex items-center justify-center shadow-lg hover:brightness-110 transition cursor-pointer">
+              <span id="playerPlayIcon">▶</span>
+            </button>
+
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-oro font-bold">
+                  Reproductor • Jesse & Joy
+                </span>
+                <span id="audioLiveStatusBadge"
+                  class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/15 text-oroBrillante border border-oro/35">
+                  <span id="audioStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span id="audioLiveStatusText">Toca para activar sonido</span>
+                </span>
+              </div>
+              <p id="currentSongTitle" class="font-serif text-sm sm:text-base font-bold text-oroBrillante truncate mt-0.5">
+                Chocolate — Jesse & Joy (Piano Cálido + Arpegio ADSR)
+              </p>
+              <p id="currentSongSubtitle" class="text-[11px] sm:text-xs text-rose-200/85 truncate">
+                Sintetizador polifónico en Web Audio API • Dedicado a Neri
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="testNoteBtn" type="button"
+              class="px-3 py-1.5 rounded-xl bg-oro/20 hover:bg-oro/30 border border-oro/50 text-[11px] sm:text-xs text-oroBrillante font-semibold transition cursor-pointer">
+              🎹 Probar acorde
+            </button>
+
+            <button id="switchSongBtn" type="button"
+              class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] sm:text-xs text-oroBrillante font-medium transition cursor-pointer">
+              ⇄ Cambiar canción
+            </button>
+
+            <a id="openYoutubeSongLink" href="https://www.youtube.com/results?search_query=Jesse+%26+Joy+Chocolate+oficial" target="_blank" rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-xl bg-rose-900/70 hover:bg-rose-800/80 border border-rose-300/35 text-[11px] sm:text-xs text-rose-100 font-medium transition">
+              ▶ YouTube
+            </a>
+
+            <a id="openSpotifySongLink" href="https://open.spotify.com/search/Jesse%20%26%20Joy%20Chocolate" target="_blank" rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-300/35 text-[11px] sm:text-xs text-emerald-200 font-medium transition">
+              🎧 Spotify
+            </a>
+          </div>
+        </div>
+
+        <!-- Control de volumen -->
+        <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <label for="volumeSlider" class="inline-flex items-center gap-2.5 text-rose-100/90 flex-1 min-w-[180px] max-w-xs">
+            <span>🔊 Volumen:</span>
+            <input id="volumeSlider" type="range" min="0" max="100" value="75"
+              class="w-full accent-amber-400 cursor-pointer" />
+            <span id="volumeValueLabel" class="font-semibold text-oro w-9 text-right">75%</span>
+          </label>
+          <span class="text-[11px] text-rose-200/75">
+            Si el navegador bloquea el sonido automático, toca «▶» o «🎹 Probar acorde».
+          </span>
+        </div>
+
+        <!-- Elemento de audio HTML5 para MP3/URL/archivo subido -->
+        <audio id="customAudioElement" preload="auto" playsinline></audio>
+      </div>
+
+      <!-- PORTADA / DEDICATORIA PARA NERI -->
+      <section class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+        <div class="inline-block mb-3 animate-float">
+          <span class="text-3xl sm:text-4xl">✨🌙✨</span>
+        </div>
+        <p id="heroOverline" class="uppercase tracking-[0.26em] text-xs sm:text-sm text-oro/90 font-medium mb-2">
+          Un regalo hecho con el corazón para
+        </p>
+        <h1 id="heroTitle" class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-oroBrillante via-oro to-amber-200 drop-shadow-sm mb-3">
+          24 Noches de Magia para Neri
+        </h1>
+        <h2 id="heroSubtitle" class="font-serif italic text-xl sm:text-2xl text-rose-200/95 mb-5">
+          Para Neri Natividad López Ortiz — De parte de Emiliano
+        </h2>
+        <p id="heroDescription" class="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-2xl mx-auto px-2">
+          Cada noche de diciembre guarda un pedacito de lo que siento por ti: cartas, recuerdos, fotografías nuestras y pequeños vales para disfrutar juntos. Abre una ventana cada día hasta llegar a Navidad.
+        </p>
+      </section>
+
+      <!-- Notificación flotante / Toast -->
+      <div id="toastNotification" role="status" aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 px-5 py-3 rounded-2xl bg-nocheClara/95 border border-oro/60 shadow-2xl text-center max-w-[92vw]">
+        <p id="toastMessage" class="text-sm font-medium text-oroBrillante"></p>
+      </div>
+
+      <!-- CUADRÍCULA DE LAS 24 VENTANAS -->
+      <main>
+        <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-5">
+          <!-- Se genera dinámicamente desde JavaScript -->
+        </div>
+      </main>
+
+      <!-- PIE DE PÁGINA DISCRETO -->
+      <footer class="mt-14 sm:mt-16 pt-8 border-t border-white/10 text-center space-y-4">
+        <p id="footerDedication" class="font-serif italic text-lg sm:text-xl text-oro/90">
+          Con todo mi amor para Neri Natividad López Ortiz • De Emiliano ❤️
+        </p>
+
+        <!-- Controles discretos para Emiliano -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1 text-xs">
+          <button id="openCreatorBtn" type="button"
+            class="px-4 py-2 rounded-full bg-oro/15 hover:bg-oro/25 border border-oro/45 text-oroBrillante font-medium transition cursor-pointer">
+            ✨ Editar calendario / Subir fotos (Ctrl+E)
+          </button>
+
+          <button id="previewModeBtn" type="button"
+            class="px-3.5 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 transition cursor-pointer">
+            🔓 Vista previa: <span id="previewModeStatus" class="font-semibold text-amber-300">Desactivada</span>
+          </button>
+
+          <button id="resetProgressBtn" type="button"
+            class="px-3.5 py-2 rounded-full bg-white/5 hover:bg-rose-950/50 border border-white/15 text-slate-400 hover:text-rose-200 transition cursor-pointer">
+            ↺ Reiniciar sobres abiertos
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================================================================
+       MODAL 1: CARTA DEL DÍA (MODO REGALO PARA NERI)
+  ============================================================================ -->
+  <div id="dayModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+    class="fixed inset-0 z-40 hidden items-center justify-center p-3.5 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div id="modalCard" class="letter-paper relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl p-5 sm:p-9 text-center animate-card-enter">
+
+      <button id="closeModalBtn" type="button" aria-label="Cerrar carta"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="mb-4">
+        <span id="modalIcon" class="inline-block text-4xl sm:text-5xl mb-2">✨</span>
+        <p id="modalDayBadge" class="uppercase tracking-[0.24em] text-xs text-oro font-semibold">
+          Noche 1 • 1 de Diciembre
+        </p>
+        <h3 id="modalTitle" class="font-serif text-2xl sm:text-4xl font-bold text-oroBrillante mt-1">
+          Título del día
+        </h3>
+      </div>
+
+      <div class="flex items-center justify-center gap-3 my-4 opacity-65">
+        <span class="h-px w-12 bg-gradient-to-r from-transparent to-oro"></span>
+        <span class="text-oro text-xs">✦</span>
+        <span class="h-px w-12 bg-gradient-to-l from-transparent to-oro"></span>
+      </div>
+
+      <div id="modalPhotoWrapper" class="hidden mb-6">
+        <figure class="polaroid-frame rounded-2xl p-2.5 sm:p-3 max-w-md mx-auto">
+          <div class="overflow-hidden rounded-xl bg-noche/90">
+            <img id="modalPhotoImg" src="" alt=""
+              class="w-full max-h-72 sm:max-h-80 object-cover object-center transition-transform duration-500 hover:scale-[1.02]" />
+          </div>
+          <figcaption id="modalPhotoCaption" class="font-serif italic text-sm sm:text-base text-oroBrillante/95 mt-2.5 px-2">
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="space-y-4 text-left sm:text-center">
+        <p id="modalMessage" class="text-slate-100 text-base sm:text-lg leading-relaxed whitespace-pre-line font-light">
+        </p>
+
+        <div id="modalCouponWrapper" class="hidden mt-6 pt-2">
+          <div class="coupon-box rounded-2xl p-4 sm:p-5 text-center">
+            <p class="uppercase tracking-widest text-[11px] text-oro font-semibold mb-1">
+              🎟️ Vale Especial para Neri
+            </p>
+            <p id="modalCouponTitle" class="font-serif text-xl sm:text-2xl font-bold text-oroBrillante">
+            </p>
+            <p id="modalCouponDesc" class="text-sm text-slate-200/90 mt-1.5 leading-relaxed">
+            </p>
+            <p class="text-[11px] text-oro/80 mt-2">
+              Válido en cualquier momento con Emiliano ❤️
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span id="modalSignature" class="font-serif italic text-base text-rose-200/90">
+          Siempre tuyo, Emiliano
+        </span>
+
+        <button id="redeemBtn" type="button"
+          class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-oroOscuro via-oro to-amber-300 text-noche font-semibold text-sm shadow-lg hover:brightness-110 active:scale-95 transition cursor-pointer">
+          ❤️ Guardar en mi corazón
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================================
+       MODAL 2: ACCESO CON PIN PARA EMILIANO
+  ============================================================================ -->
+  <div id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="letter-paper relative w-full max-w-md rounded-3xl p-6 sm:p-8 text-center animate-card-enter">
+      <button id="closePinModalBtn" type="button" aria-label="Cerrar ventana de acceso"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer">
+        ✕
+      </button>
+
+      <span class="inline-block text-3xl mb-2">🔐</span>
+      <h3 id="pinModalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-oroBrillante">
+        Estudio de Emiliano
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
+        Ingresa tu PIN para subir fotos, editar cartas y preparar el archivo para GitHub.
+      </p>
+
+      <form id="pinForm" class="mt-5 space-y-4">
+        <div>
+          <label for="pinInput" class="sr-only">PIN de acceso</label>
+          <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN (por defecto: 2026)"
+            class="w-full text-center tracking-[0.35em] text-lg font-semibold px-4 py-3 rounded-2xl bg-noche/90 border border-oro/40 text-oroBrillante focus:outline-none focus:border-oro" />
+          <p id="pinHintText" class="text-[11px] text-slate-400 mt-1.5">
+            PIN predeterminado: <span class="text-oro font-semibold">2026</span> (puedes cambiarlo dentro del editor)
+          </p>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 rounded-2xl bg-gradient-to-r from-oroOscuro via-oro to-amber-300 text-noche font-semibold text-sm shadow-lg hover:brightness-110 transition cursor-pointer">
+          Entrar al Modo Creador ✨
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================================
+       MODAL 3: MODO CREADOR / EDITOR VISUAL + SUBIDA DE FOTOS + EXPORTAR GITHUB
+  ============================================================================ -->
+  <div id="creatorModal" role="dialog" aria-modal="true" aria-labelledby="creatorModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 bg-black/85 backdrop-blur-md">
+    <div class="letter-paper relative w-full max-w-5xl max-h-[94vh] overflow-y-auto rounded-3xl p-4 sm:p-7 text-left">
+
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-oro font-semibold">
+            <span>🛠️ Modo Creador</span>
+            <span>•</span>
+            <span id="autoSaveBadge" class="text-emerald-300">Guardado automático activo ✓</span>
+          </div>
+          <h3 id="creatorModalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-oroBrillante mt-0.5">
+            Personalizar Regalo para Neri
+          </h3>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="previewEditedCardBtn" type="button"
+            class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-xs sm:text-sm text-oroBrillante font-medium transition cursor-pointer">
+            👁️ Probar esta noche
+          </button>
+          <button id="closeCreatorModalBtn" type="button" aria-label="Cerrar editor"
+            class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mt-4 pb-3 border-b border-white/10">
+        <button type="button" data-tab="dias"
+          class="creator-tab-btn px-4 py-2 rounded-xl bg-oro text-noche font-semibold text-xs sm:text-sm transition cursor-pointer">
+          📅 1. Fotos y Cartas (Días 1–24)
+        </button>
+        <button type="button" data-tab="portada"
+          class="creator-tab-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 font-medium text-xs sm:text-sm transition cursor-pointer">
+          💌 2. Portada, Música y PIN
+        </button>
+        <button type="button" data-tab="publicar"
+          class="creator-tab-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 font-medium text-xs sm:text-sm transition cursor-pointer">
+          🚀 3. Descargar para GitHub
+        </button>
+      </div>
+
+      <!-- PESTAÑA 1: SELECTOR DE DÍAS + SUBIDA DE FOTOS + TEXTOS -->
+      <div id="tabPanelDias" class="mt-5 space-y-5">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <p class="text-xs sm:text-sm font-medium text-slate-200">
+              Selecciona la noche que quieres editar (<span id="photosCountSummary" class="text-oro font-semibold">0/24 con foto</span>):
+            </p>
+            <div class="flex items-center gap-3 text-[11px] text-slate-400">
+              <span>📷 Con foto</span>
+              <span>🎟️ Con vale</span>
+            </div>
+          </div>
+
+          <div id="creatorDayPills" class="grid grid-cols-6 sm:grid-cols-12 gap-1.5 sm:gap-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-oro/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-serif text-lg text-oro font-semibold">
+                  📷 Foto de la Noche <span id="editorDayNumberLabel">1</span>
+                </h4>
+                <span id="photoSizeBadge" class="text-[11px] text-slate-400">Opcional</span>
+              </div>
+
+              <div id="photoDropzone"
+                class="relative rounded-2xl border-2 border-dashed border-oro/40 bg-noche/70 p-4 text-center transition cursor-pointer hover:border-oro">
+                <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+
+                <div id="dropzoneEmptyState" class="py-5 space-y-2">
+                  <div class="text-3xl">🖼️</div>
+                  <p class="text-xs sm:text-sm font-medium text-oroBrillante">
+                    Toca para subir foto desde tu galería o PC
+                  </p>
+                  <p class="text-[11px] text-slate-400">
+                    También puedes arrastrar y soltar aquí. Se comprime automáticamente para cargar rápido.
+                  </p>
+                </div>
+
+                <div id="dropzonePreviewState" class="hidden space-y-3">
+                  <img id="editorPhotoPreview" src="" alt="Vista previa de la foto seleccionada"
+                    class="w-full max-h-56 object-cover rounded-xl border border-oro/30 mx-auto" />
+                  <div class="flex flex-wrap items-center justify-center gap-2">
+                    <button id="changePhotoBtn" type="button"
+                      class="px-3 py-1.5 rounded-xl bg-oro/20 hover:bg-oro/30 border border-oro/50 text-xs text-oroBrillante font-medium transition cursor-pointer">
+                      🔄 Cambiar foto
+                    </button>
+                    <button id="removePhotoBtn" type="button"
+                      class="px-3 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-400/30 text-xs text-rose-200 transition cursor-pointer">
+                      🗑️ Quitar foto
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="inputPhotoCaption" class="block text-xs text-slate-300 mb-1">
+                  Pie de foto romántico
+                </label>
+                <input id="inputPhotoCaption" type="text" placeholder="Ej. Ese día que no paramos de reír juntos..."
+                  class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-white/15 text-sm text-white focus:outline-none focus:border-oro" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/15 space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div>
+                  <label for="inputDayIcon" class="block text-xs text-slate-300 mb-1">Emoji</label>
+                  <input id="inputDayIcon" type="text" maxlength="4"
+                    class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-white/15 text-center text-base text-white focus:outline-none focus:border-oro" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label for="inputDayDateLabel" class="block text-xs text-slate-300 mb-1">Fecha / Etiqueta superior</label>
+                  <input id="inputDayDateLabel" type="text" placeholder="Noche 1 • 1 de Diciembre"
+                    class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-white/15 text-sm text-white focus:outline-none focus:border-oro" />
+                </div>
+              </div>
+
+              <div>
+                <label for="inputDayTitle" class="block text-xs text-slate-300 mb-1">Título de la carta</label>
+                <input id="inputDayTitle" type="text" placeholder="Ej. El comienzo de nuestra magia"
+                  class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-white/15 text-sm text-white focus:outline-none focus:border-oro" />
+              </div>
+
+              <div>
+                <label for="inputDayMessage" class="block text-xs text-slate-300 mb-1">Mensaje / Carta para Neri</label>
+                <textarea id="inputDayMessage" rows="5" placeholder="Escribe aquí tu carta para esta noche..."
+                  class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-white/15 text-sm text-white leading-relaxed focus:outline-none focus:border-oro"></textarea>
+              </div>
+
+              <div class="pt-2 border-t border-white/10 space-y-3">
+                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                  <input id="inputCouponEnabled" type="checkbox" class="w-4 h-4 accent-amber-400 rounded cursor-pointer" />
+                  <span class="text-xs sm:text-sm font-medium text-oroBrillante">
+                    🎟️ Incluir un Vale / Cupón canjeable en esta noche
+                  </span>
+                </label>
+
+                <div id="couponFieldsContainer" class="hidden space-y-2.5 pl-1">
+                  <div>
+                    <label for="inputCouponTitle" class="block text-xs text-slate-300 mb-1">Título del Vale</label>
+                    <input id="inputCouponTitle" type="text" placeholder="Ej. Vale por una cita de café y postre"
+                      class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-oro/30 text-sm text-white focus:outline-none focus:border-oro" />
+                  </div>
+                  <div>
+                    <label for="inputCouponDesc" class="block text-xs text-slate-300 mb-1">Descripción del Vale</label>
+                    <input id="inputCouponDesc" type="text" placeholder="Ej. Tú eliges el lugar y yo invito todo con mucho amor."
+                      class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-oro/30 text-sm text-white focus:outline-none focus:border-oro" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: DEDICATORIA DE PORTADA, MÚSICA Y PIN -->
+      <div id="tabPanelPortada" class="hidden mt-5 space-y-4">
+        <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/15 space-y-4">
+          <h4 class="font-serif text-xl text-oro font-semibold">Portada y dedicatoria principal</h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inputHeroOverline" class="block text-xs text-slate-300 mb-1">Texto superior</label>
+              <input id="inputHeroOverline" type="text"
+                class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-white/15 text-sm text-white focus:outline-none focus:border-oro" />
+            </div>
+            <div>
+              <label for="inputHeroTitle" class="block text-xs text-slate-300 mb-1">Título grande</label>
+              <input id="inputHeroTitle" type="text"
+                class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-white/15 text-sm text-white focus:outline-none focus:border-oro" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inputHeroSubtitle" class="block text-xs text-slate-300 mb-1">Dedicatoria (Para quién / De quién)</label>
+              <input id="inputHeroSubtitle" type="text"
+                class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-white/15 text-sm text-white focus:outline-none focus:border-oro" />
+            </div>
+            <div>
+              <label for="inputModalSignature" class="block text-xs text-slate-300 mb-1">Firma al pie de cada carta</label>
+              <input id="inputModalSignature" type="text"
+                class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-white/15 text-sm text-white focus:outline-none focus:border-oro" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inputHeroDescription" class="block text-xs text-slate-300 mb-1">Mensaje de bienvenida</label>
+            <textarea id="inputHeroDescription" rows="3"
+              class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-white/15 text-sm text-white focus:outline-none focus:border-oro"></textarea>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white/[0.03] border border-oro/30 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-serif text-lg text-oro font-semibold">🎶 Canción del Calendario (Jesse & Joy)</h4>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Elige la melodía polifónica de piano + arpegio ADSR o sube/pega un archivo de audio (.mp3/.ogg/.wav).
+              </p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-oro/15 text-oroBrillante border border-oro/30">
+              Web Audio API + HTML5 Audio
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="selectSongPreset" class="block text-xs text-slate-300 mb-1">Melodía instrumental Jesse & Joy</label>
+              <select id="selectSongPreset"
+                class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-white/15 text-sm text-white focus:outline-none focus:border-oro">
+                <option value="chocolate">Chocolate — Jesse & Joy (Piano + Arpegio)</option>
+                <option value="besito">Un Besito Más — Jesse & Joy (Piano + Arpegio)</option>
+              </select>
+            </div>
+            <div>
+              <label for="inputCustomAudioUrl" class="block text-xs text-slate-300 mb-1">URL directa de audio (.mp3 / .ogg / .wav)</label>
+              <input id="inputCustomAudioUrl" type="url" placeholder="https://ejemplo.com/cancion.mp3"
+                class="w-full px-3 py-2 rounded-xl bg-noche/90 border border-white/15 text-sm text-white focus:outline-none focus:border-oro" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <label class="px-3.5 py-2 rounded-xl bg-oro/15 hover:bg-oro/25 border border-oro/45 text-xs text-oroBrillante font-medium transition cursor-pointer">
+              📁 Subir archivo MP3/Audio (se incrusta en Base64)
+              <input id="inputCustomAudioFile" type="file" accept="audio/*" class="hidden" />
+            </label>
+            <button id="clearCustomAudioBtn" type="button"
+              class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-300 transition cursor-pointer">
+              Usar sintetizador Jesse & Joy
+            </button>
+            <span id="customAudioStatus" class="text-[11px] text-slate-400">
+              Usando sintetizador polifónico en Web Audio API
+            </span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white/[0.03] border border-oro/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h4 class="font-serif text-lg text-oro font-semibold">PIN del Modo Creador</h4>
+            <p class="text-xs text-slate-300 mt-0.5">Evita que Neri entre por accidente al editor cuando abra su calendario.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="inputCreatorPin" type="text" inputmode="numeric" maxlength="8"
+              class="w-28 text-center font-semibold px-3 py-2 rounded-xl bg-noche border border-oro/40 text-oroBrillante text-sm focus:outline-none" />
+            <button id="savePinBtn" type="button"
+              class="px-4 py-2 rounded-xl bg-oro/20 hover:bg-oro/30 border border-oro/50 text-xs sm:text-sm text-oroBrillante font-medium transition cursor-pointer">
+              Actualizar PIN
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 3: PUBLICAR EN GITHUB CON 1 CLIC + RESPALDO JSON -->
+      <div id="tabPanelPublicar" class="hidden mt-5 space-y-5">
+        <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-oro/15 via-borgona/40 to-nocheClara border border-oro/50 space-y-4">
+          <div class="flex items-start gap-3">
+            <span class="text-3xl">🚀</span>
+            <div>
+              <h4 class="font-serif text-xl sm:text-2xl font-bold text-oroBrillante">
+                Publicar en GitHub Pages (para que Neri lo vea en su celular)
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-200/90 mt-1 leading-relaxed">
+                Al pulsar el botón se descarga un archivo <code class="text-oroBrillante font-semibold">index.html</code> completo que lleva <strong>todas tus fotos, cartas y audios subidos integrados adentro</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button id="downloadGithubHtmlBtn" type="button"
+              class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-oroOscuro via-oro to-amber-300 text-noche font-bold text-sm sm:text-base shadow-xl hover:brightness-110 active:scale-95 transition cursor-pointer">
+              ⬇️ Descargar index.html listo para GitHub
+            </button>
+            <span id="estimatedFileSize" class="text-xs text-slate-300">
+              Tamaño estimado: ~55 KB
+            </span>
+          </div>
+
+          <ol class="text-xs text-slate-300 space-y-1.5 pt-2 border-t border-white/10 list-decimal list-inside">
+            <li>Haz clic en <strong>Descargar index.html listo para GitHub</strong>.</li>
+            <li>Entra a tu repositorio en GitHub → <strong>Add file → Upload files</strong> y sube el <code class="text-oroBrillante">index.html</code>.</li>
+            <li>Confirma los cambios (<strong>Commit changes</strong>) y comparte el enlace de GitHub Pages con Neri.</li>
+          </ol>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/15 space-y-3">
+          <h4 class="font-serif text-lg text-oro font-semibold">💾 Respaldo editable (.json)</h4>
+          <p class="text-xs text-slate-300">
+            Guarda o restaura una copia de seguridad de todos tus textos y fotos:
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="exportJsonBtn" type="button"
+              class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-xs sm:text-sm text-slate-100 font-medium transition cursor-pointer">
+              📤 Exportar respaldo (.json)
+            </button>
+
+            <label class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-xs sm:text-sm text-slate-100 font-medium transition cursor-pointer">
+              📥 Importar respaldo (.json)
+              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+
+            <button id="resetAllDataBtn" type="button"
+              class="px-4 py-2 rounded-xl bg-rose-950/50 hover:bg-rose-900/60 border border-rose-400/25 text-xs text-rose-200 transition cursor-pointer ml-auto">
+              ↺ Restaurar plantilla original
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================================
+       DATOS EMBEBIDOS DEL CALENDARIO (ACTUALIZADOS AL EXPORTAR PARA GITHUB)
+  ============================================================================ -->
+  <script id="embeddedCalendarData" type="application/json">
+    null
+  </script>
+
+  <script>
+    /* ============================================================================
+       1. DATOS PREDETERMINADOS DEL CALENDARIO PARA NERI NATIVIDAD LÓPEZ ORTIZ
+    ============================================================================ */
+    const DEFAULT_PORTADA = {
+      sobretitulo: "Un regalo hecho con el corazón para",
+      titulo: "24 Noches de Magia para Neri",
+      subtitulo: "Para Neri Natividad López Ortiz — De parte de Emiliano",
+      descripcion: "Cada noche de diciembre guarda un pedacito de lo que siento por ti: cartas, recuerdos, fotografías nuestras y pequeños vales para disfrutar juntos. Abre una ventana cada día hasta llegar a Navidad.",
+      firma: "Siempre tuyo, Emiliano",
+      piePagina: "Con todo mi amor para Neri Natividad López Ortiz • De Emiliano ❤️",
+      cancionTema: "chocolate",
+      audioUrl: ""
+    };
+
+    const DEFAULT_DIAS = [
+      {
+        dia: 1,
+        icono: "✨",
+        etiquetaFecha: "Noche 1 • 1 de Diciembre",
+        titulo: "El comienzo de nuestra magia",
+        mensaje: "Hoy empieza diciembre, Neri, y no quería que pasara un solo día sin recordarte lo increíblemente feliz que me haces.\n\nEste pequeño calendario es para ti, para que cada noche antes de dormir tengas una prueba más de cuánto te amo.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 2,
+        icono: "☕",
+        etiquetaFecha: "Noche 2 • 2 de Diciembre",
+        titulo: "Una cita calentita juntos",
+        mensaje: "El frío de diciembre es la excusa perfecta para abrazarnos más fuerte y compartir algo delicioso.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: true,
+        cuponTitulo: "Vale por un café o chocolate caliente juntos",
+        cuponDesc: "Tú eliges el lugar y tu bebida favorita; yo invito con todo mi cariño."
+      },
+      {
+        dia: 3,
+        icono: "💫",
+        etiquetaFecha: "Noche 3 • 3 de Diciembre",
+        titulo: "Razón #1 por la que te amo",
+        mensaje: "Amo tu sonrisa. Esa forma en la que iluminas cualquier lugar al que llegas y haces que todos mis problemas se vuelvan pequeños en cuanto te veo.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 4,
+        icono: "🎬",
+        etiquetaFecha: "Noche 4 • 4 de Diciembre",
+        titulo: "Noche de cine a tu elección",
+        mensaje: "Hoy tú tienes el control absoluto de la pantalla. Sin quejas, sin debates: vemos lo que tú elijas.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: true,
+        cuponTitulo: "Vale por un maratón de tus películas favoritas",
+        cuponDesc: "Incluye tus snacks preferidos y muchos abrazos durante toda la función."
+      },
+      {
+        dia: 5,
+        icono: "🌙",
+        etiquetaFecha: "Noche 5 • 5 de Diciembre",
+        titulo: "Bajo las mismas estrellas",
+        mensaje: "A veces me detengo a pensar en la suerte que tuve de coincidir contigo en este mundo tan grande, Neri Natividad. Gracias por existir y por dejarme caminar a tu lado.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 6,
+        icono: "🤗",
+        etiquetaFecha: "Noche 6 • 6 de Diciembre",
+        titulo: "Refugio contra el mundo",
+        mensaje: "Si hoy tuviste un día pesado o simplemente quieres sentirte apapachada, este vale no tiene fecha de caducidad.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: true,
+        cuponTitulo: "Vale por un abrazo infinito de 10 minutos",
+        cuponDesc: "Sin soltarnos, con muchos besitos en la frente y todo mi cariño."
+      },
+      {
+        dia: 7,
+        icono: "🎶",
+        etiquetaFecha: "Noche 7 • 7 de Diciembre",
+        titulo: "Nuestra banda sonora",
+        mensaje: "Cada vez que escucho una canción bonita de amor, es imposible no imaginarte conmigo. Eres mi melodía favorita.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 8,
+        icono: "🍫",
+        etiquetaFecha: "Noche 8 • 8 de Diciembre",
+        titulo: "Antojo concedido",
+        mensaje: "Porque te mereces todos los detalles dulces del universo, hoy se cumple cualquier antojo que tengas.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: true,
+        cuponTitulo: "Vale por tu postre o dulce favorito",
+        cuponDesc: "Entregado directamente en tus manos cuando tú lo pidas."
+      },
+      {
+        dia: 9,
+        icono: "🌹",
+        etiquetaFecha: "Noche 9 • 9 de Diciembre",
+        titulo: "Admiro la mujer que eres",
+        mensaje: "No solo me enamora lo hermosa que eres por fuera, Neri, sino tu corazón tan noble, tu fuerza y la ternura con la que cuidas a quienes amas.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 10,
+        icono: "📸",
+        etiquetaFecha: "Noche 10 • 10 de Diciembre",
+        titulo: "Nuestros momentos guardados",
+        mensaje: "De todas las fotos que tengo en mi teléfono, mis favoritas siempre son aquellas donde sales tú riendo conmigo. Quiero seguir llenando álbumes enteros a tu lado.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 11,
+        icono: "💆‍♀️",
+        etiquetaFecha: "Noche 11 • 11 de Diciembre",
+        titulo: "Momento de relajación",
+        mensaje: "Hoy te toca descansar y dejarte consentir por completo.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: true,
+        cuponTitulo: "Vale por un masaje relajante",
+        cuponDesc: "En espalda, hombros y manos hecho con todo mi amor."
+      },
+      {
+        dia: 12,
+        icono: "🕯️",
+        etiquetaFecha: "Noche 12 • 12 de Diciembre",
+        titulo: "Mitad del camino",
+        mensaje: "Ya llevamos 12 noches juntos en este calendario, y cada día que pasa me doy cuenta de que mi lugar favorito no es un sitio en el mapa: eres tú.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 13,
+        icono: "🍽️",
+        etiquetaFecha: "Noche 13 • 13 de Diciembre",
+        titulo: "Cita romántica sorpresa",
+        mensaje: "Ponte aún más guapa de lo que ya eres, porque esta salida va por mi cuenta.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: true,
+        cuponTitulo: "Vale por una comida o cena especial",
+        cuponDesc: "En el restaurante o lugar que tú elijas."
+      },
+      {
+        dia: 14,
+        icono: "❄️",
+        etiquetaFecha: "Noche 14 • 14 de Diciembre",
+        titulo: "Tu risa es mi sonido favorito",
+        mensaje: "Haría cualquier tontería con tal de escucharte reír a carcajadas. Tu alegría es contagiosa y es el mejor regalo que me das cada día.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 15,
+        icono: "💌",
+        etiquetaFecha: "Noche 15 • 15 de Diciembre",
+        titulo: "Gracias por ser mi equipo",
+        mensaje: "Gracias por escucharme, por apoyarme y por hacerme sentir que juntos podemos con todo. Eres mi compañera ideal, Neri.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 16,
+        icono: "🎄",
+        etiquetaFecha: "Noche 16 • 16 de Diciembre",
+        titulo: "Paseo bajo las luces",
+        mensaje: "Diciembre se ve más bonito cuando caminamos tomados de la mano viendo las luces navideñas.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: true,
+        cuponTitulo: "Vale por una caminata nocturna navideña",
+        cuponDesc: "Tomados de la mano viendo luces y tomándonos muchas fotos lindas."
+      },
+      {
+        dia: 17,
+        icono: "🌟",
+        etiquetaFecha: "Noche 17 • 17 de Diciembre",
+        titulo: "Lo que me haces sentir",
+        mensaje: "Contigo aprendí que el amor verdadero se siente como paz, emoción y hogar al mismo tiempo.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 18,
+        icono: "👑",
+        etiquetaFecha: "Noche 18 • 18 de Diciembre",
+        titulo: "Día de reina absoluta",
+        mensaje: "Hoy se hace exactamente lo que Neri Natividad diga, sin excepciones.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: true,
+        cuponTitulo: "Vale por un 'Sí a todo'",
+        cuponDesc: "Válido durante toda una tarde juntos para cumplir tus deseos."
+      },
+      {
+        dia: 19,
+        icono: "🧸",
+        etiquetaFecha: "Noche 19 • 19 de Diciembre",
+        titulo: "Pequeños detalles",
+        mensaje: "Amo cómo me miras, cómo tomas mi mano y cada pequeño gesto tuyo que me hace sentir el novio más afortunado del mundo.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 20,
+        icono: "🔮",
+        etiquetaFecha: "Noche 20 • 20 de Diciembre",
+        titulo: "Nuestros próximos sueños",
+        mensaje: "Mirar hacia el futuro me emociona muchísimo porque en cada meta, viaje y aventura que imagino, estás tú a mi lado.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 21,
+        icono: "🎧",
+        etiquetaFecha: "Noche 21 • 21 de Diciembre",
+        titulo: "Plática hasta madrugada",
+        mensaje: "De esas noches donde el tiempo se detiene y solo importamos tú y yo hablando de la vida.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: true,
+        cuponTitulo: "Vale por una noche de plática infinita",
+        cuponDesc: "Música suave, abrazos y todo el tiempo del mundo solo para nosotros."
+      },
+      {
+        dia: 22,
+        icono: "💖",
+        etiquetaFecha: "Noche 22 • 22 de Diciembre",
+        titulo: "Eres irreemplazable",
+        mensaje: "No existe nadie como tú, Neri. Tu esencia, tu dulzura y tu forma de amar son únicas en este mundo.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 23,
+        icono: "✨",
+        etiquetaFecha: "Noche 23 • 23 de Diciembre",
+        titulo: "La víspera de la magia",
+        mensaje: "Mañana es Nochebuena, mi amor. Quiero que sepas que antes de abrir cualquier regalo bajo el árbol, tú ya eres el mejor regalo que la vida me pudo dar.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: false,
+        cuponTitulo: "",
+        cuponDesc: ""
+      },
+      {
+        dia: 24,
+        icono: "🎁",
+        etiquetaFecha: "Noche 24 • 24 de Diciembre",
+        titulo: "¡Feliz Nochebuena, mi Neri!",
+        mensaje: "Llegamos a la noche 24, mi amor.\n\nNeri Natividad López Ortiz: gracias por llenar mi vida de luz, ternura y momentos inolvidables. Cada una de estas 24 ventanas es solo una pequeña muestra de todo lo que siento por ti.\n\nQue esta Navidad sea tan hermosa, cálida y mágica como tu sonrisa. Te amo hoy, mañana y siempre.",
+        foto: "",
+        pieFoto: "",
+        cuponActivo: true,
+        cuponTitulo: "Vale Oficial: Todo mi corazón para ti",
+        cuponDesc: "Todo mi amor, mi tiempo y mis días a tu lado hoy y durante todo el próximo año. ❤️"
+      }
+    ];
+
+    /* ============================================================================
+       2. ESTADO PERSISTENTE Y CARGA
+    ============================================================================ */
+    const STORAGE_KEYS = {
+      CUSTOM_DATA: 'neri_adviento_contenido_v3',
+      OPENED_DAYS: 'neri_adviento_abiertos_v3',
+      SAVED_HEARTS: 'neri_adviento_guardados_v3',
+      CREATOR_PIN: 'neri_adviento_pin_v3'
+    };
+
+    let calendarState = {
+      portada: { ...DEFAULT_PORTADA },
+      dias: JSON.parse(JSON.stringify(DEFAULT_DIAS))
+    };
+
+    let creatorPin = '2026';
+    let isCreatorUnlocked = false;
+    let selectedEditorDayIndex = 0;
+    let openedDays = [];
+    let savedHearts = [];
+    let previewAllMode = false;
+    let currentActiveDay = null;
+    let toastTimeout = null;
+
+    function showToast(msg) {
+      const toastEl = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toastEl || !msgEl) return;
+      msgEl.textContent = msg;
+      toastEl.classList.remove('opacity-0', 'translate-y-4');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-4');
+      }, 3000);
+    }
+
+    function loadInitialData() {
+      try {
+        const embeddedScript = document.getElementById('embeddedCalendarData');
+        if (embeddedScript && embeddedScript.textContent.trim() !== 'null') {
+          const parsedEmbedded = JSON.parse(embeddedScript.textContent);
+          if (parsedEmbedded && Array.isArray(parsedEmbedded.dias) && parsedEmbedded.dias.length === 24) {
+            calendarState.portada = { ...DEFAULT_PORTADA, ...(parsedEmbedded.portada || {}) };
+            calendarState.dias = parsedEmbedded.dias;
+            if (parsedEmbedded.pin) creatorPin = String(parsedEmbedded.pin);
+          }
+        }
+      } catch (err) {
+        console.warn('Error leyendo datos embebidos:', err);
+      }
+
+      try {
+        const localSaved = localStorage.getItem(STORAGE_KEYS.CUSTOM_DATA);
+        if (localSaved) {
+          const parsedLocal = JSON.parse(localSaved);
+          if (parsedLocal && Array.isArray(parsedLocal.dias) && parsedLocal.dias.length === 24) {
+            calendarState.portada = { ...DEFAULT_PORTADA, ...(parsedLocal.portada || {}) };
+            calendarState.dias = parsedLocal.dias;
+          }
+        }
+
+        const savedPin = localStorage.getItem(STORAGE_KEYS.CREATOR_PIN);
+        if (savedPin) creatorPin = savedPin;
+
+        openedDays = JSON.parse(localStorage.getItem(STORAGE_KEYS.OPENED_DAYS) || '[]');
+        savedHearts = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAVED_HEARTS) || '[]');
+      } catch (err) {
+        console.warn('Error leyendo localStorage:', err);
+      }
+    }
+
+    function persistCalendarState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_DATA, JSON.stringify(calendarState));
+        const badge = document.getElementById('autoSaveBadge');
+        if (badge) badge.textContent = 'Guardado automático activo ✓';
+      } catch (err) {
+        showToast('⚠️ Memoria local llena. Descarga tu index.html para guardar todo.');
+      }
+      updateEstimatedFileSize();
+    }
+
+    function applyPortadaTexts() {
+      document.getElementById('heroOverline').textContent = calendarState.portada.sobretitulo;
+      document.getElementById('heroTitle').textContent = calendarState.portada.titulo;
+      document.getElementById('heroSubtitle').textContent = calendarState.portada.subtitulo;
+      document.getElementById('heroDescription').textContent = calendarState.portada.descripcion;
+      document.getElementById('modalSignature').textContent = calendarState.portada.firma;
+      document.getElementById('footerDedication').textContent = calendarState.portada.piePagina;
+    }
+
+    /* ============================================================================
+       3. CONTROL DE FECHAS Y RENDERIZADO DEL CALENDARIO
+    ============================================================================ */
+    function getDateStatus() {
+      const now = new Date();
+      return { month: now.getMonth(), day: now.getDate(), isDecember: now.getMonth() === 11 };
+    }
+
+    function isDayUnlocked(dayNumber) {
+      if (previewAllMode) return true;
+      const { isDecember, day } = getDateStatus();
+      return isDecember ? dayNumber <= day : false;
+    }
+
+    function getCountdownText(targetDay) {
+      const now = new Date();
+      const targetYear = now.getMonth() === 11 && now.getDate() > targetDay
+        ? now.getFullYear() + 1
+        : now.getFullYear();
+      const unlockDate = new Date(targetYear, 11, targetDay, 0, 0, 0);
+      const diffMs = unlockDate - now;
+      if (diffMs <= 0) return '¡Ya disponible!';
+      const totalHours = Math.ceil(diffMs / (1000 * 60 * 60));
+      if (totalHours < 24) return `Faltan ${totalHours} h`;
+      const daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      return daysLeft === 1 ? 'Abre mañana' : `Faltan ${daysLeft} días`;
+    }
+
+    function updateHeaderStatus() {
+      document.getElementById('openedCounter').textContent = openedDays.length;
+      const statusEl = document.getElementById('statusDateText');
+      const { isDecember, day } = getDateStatus();
+
+      if (previewAllMode) {
+        statusEl.textContent = 'Modo Vista Previa • Todas las noches activas';
+      } else if (isDecember) {
+        statusEl.textContent = `${day} de Diciembre • Noche ${Math.min(day, 24)} disponible`;
+      } else {
+        const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+        const now = new Date();
+        statusEl.textContent = `${now.getDate()} de ${meses[now.getMonth()]} • Esperando Diciembre`;
+      }
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+      updateHeaderStatus();
+
+      calendarState.dias.forEach((item) => {
+        const unlocked = isDayUnlocked(item.dia);
+        const isOpened = openedDays.includes(item.dia);
+        const isSaved = savedHearts.includes(item.dia);
+        const hasPhoto = Boolean(item.foto && item.foto.trim());
+        const isSpecial24 = item.dia === 24;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('aria-label', `Noche ${item.dia}: ${unlocked ? item.titulo : 'Bloqueada hasta el ' + item.dia + ' de diciembre'}`);
+
+        let stateClass = 'locked';
+        if (unlocked) {
+          stateClass = isOpened ? 'opened' : 'available animate-pulse-glow';
+        }
+
+        card.className = `door-card ${stateClass} relative group rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-between aspect-[4/4.4] text-center select-none focus:outline-none focus:ring-2 focus:ring-oro ${isSpecial24 ? 'ring-1 ring-oro/55' : ''}`;
+
+        let topBadgeHTML = '';
+        if (!unlocked) {
+          topBadgeHTML = `<span class="text-[11px] text-slate-400 flex items-center gap-1">🔒 ${item.dia} Dic</span>`;
+        } else if (isOpened) {
+          topBadgeHTML = `<span class="text-[11px] text-oroBrillante font-medium flex items-center gap-1">${isSaved ? '❤️ Guardada' : '✨ Abierta'}</span>`;
+        } else {
+          topBadgeHTML = `<span class="text-[11px] text-amber-200 font-semibold tracking-wide">✦ Abrir hoy</span>`;
+        }
+
+        const rightIcons = [];
+        if (unlocked && hasPhoto) rightIcons.push('<span title="Incluye fotografía">📷</span>');
+        if (unlocked && item.cuponActivo) rightIcons.push('<span title="Incluye vale especial">🎟️</span>');
+
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between gap-1">
+            ${topBadgeHTML}
+            <span class="text-xs flex items-center gap-1">${rightIcons.join('')}</span>
+          </div>
+
+          <div class="my-1 flex flex-col items-center">
+            <span class="font-serif text-3xl sm:text-4xl font-bold ${unlocked ? 'text-oroBrillante group-hover:scale-110 transition-transform' : 'text-slate-400'}">
+              ${item.dia}
+            </span>
+            <span class="text-xl sm:text-2xl mt-1 ${unlocked ? '' : 'grayscale opacity-50'}">
+              ${unlocked ? item.icono : '❄️'}
+            </span>
+          </div>
+
+          <div class="w-full">
+            <p class="text-[11px] sm:text-xs line-clamp-1 ${unlocked ? 'text-slate-100 font-medium' : 'text-slate-400'}">
+              ${unlocked ? item.titulo : getCountdownText(item.dia)}
+            </p>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          if (!unlocked) {
+            card.classList.remove('animate-shake');
+            void card.offsetWidth;
+            card.classList.add('animate-shake');
+            showToast(`✨ Paciencia mi amor, esta sorpresa abre el ${item.dia} de diciembre (${getCountdownText(item.dia)}) ✨`);
+            return;
+          }
+          openDayModal(item);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* ============================================================================
+       4. MODAL DE CARTA DEL DÍA
+    ============================================================================ */
+    const dayModal = document.getElementById('dayModal');
+    const redeemBtn = document.getElementById('redeemBtn');
+
+    function openDayModal(item) {
+      currentActiveDay = item.dia;
+      const firstTimeOpening = !openedDays.includes(item.dia);
+
+      if (firstTimeOpening) {
+        openedDays.push(item.dia);
+        localStorage.setItem(STORAGE_KEYS.OPENED_DAYS, JSON.stringify(openedDays));
+        renderCalendar();
+        triggerGoldenBurst();
+      }
+
+      document.getElementById('modalIcon').textContent = item.icono;
+      document.getElementById('modalDayBadge').textContent = item.etiquetaFecha || `Noche ${item.dia} • ${item.dia} de Diciembre`;
+      document.getElementById('modalTitle').textContent = item.titulo;
+      document.getElementById('modalMessage').textContent = item.mensaje;
+
+      const photoWrapper = document.getElementById('modalPhotoWrapper');
+      const photoImg = document.getElementById('modalPhotoImg');
+      const photoCaption = document.getElementById('modalPhotoCaption');
+
+      if (item.foto && item.foto.trim()) {
+        photoImg.src = item.foto;
+        photoImg.alt = item.pieFoto || `Recuerdo de la Noche ${item.dia} con Neri`;
+        photoCaption.textContent = item.pieFoto || '';
+        photoCaption.classList.toggle('hidden', !item.pieFoto || !item.pieFoto.trim());
+        photoWrapper.classList.remove('hidden');
+      } else {
+        photoImg.removeAttribute('src');
+        photoWrapper.classList.add('hidden');
+      }
+
+      const couponWrapper = document.getElementById('modalCouponWrapper');
+      if (item.cuponActivo && (item.cuponTitulo || item.cuponDesc)) {
+        document.getElementById('modalCouponTitle').textContent = item.cuponTitulo || 'Vale Especial';
+        document.getElementById('modalCouponDesc').textContent = item.cuponDesc || '';
+        couponWrapper.classList.remove('hidden');
+      } else {
+        couponWrapper.classList.add('hidden');
+      }
+
+      updateRedeemButtonState();
+
+      dayModal.classList.remove('hidden');
+      dayModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDayModal() {
+      dayModal.classList.add('hidden');
+      dayModal.classList.remove('flex');
+      document.body.style.overflow = '';
+      currentActiveDay = null;
+    }
+
+    function updateRedeemButtonState() {
+      if (!currentActiveDay) return;
+      const isSaved = savedHearts.includes(currentActiveDay);
+      if (isSaved) {
+        redeemBtn.innerHTML = '💖 Guardado en tu corazón';
+        redeemBtn.classList.add('ring-2', 'ring-rose-300');
+      } else {
+        redeemBtn.innerHTML = '❤️ Guardar en mi corazón';
+        redeemBtn.classList.remove('ring-2', 'ring-rose-300');
+      }
+    }
+
+    redeemBtn.addEventListener('click', () => {
+      if (!currentActiveDay) return;
+      if (!savedHearts.includes(currentActiveDay)) {
+        savedHearts.push(currentActiveDay);
+        localStorage.setItem(STORAGE_KEYS.SAVED_HEARTS, JSON.stringify(savedHearts));
+        renderCalendar();
+      }
+      updateRedeemButtonState();
+      triggerGoldenBurst();
+      showToast('💖 Guardado con mucho amor para Neri');
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeDayModal);
+    dayModal.addEventListener('click', (e) => {
+      if (e.target === dayModal) closeDayModal();
+    });
+
+    /* ============================================================================
+       5. MODO CREADOR / EDITOR VISUAL + FOTOS + EXPORTAR GITHUB
+    ============================================================================ */
+    const pinModal = document.getElementById('pinModal');
+    const pinInput = document.getElementById('pinInput');
+    const creatorModal = document.getElementById('creatorModal');
+
+    function triggerOpenCreatorFlow() {
+      if (isCreatorUnlocked) {
+        openCreatorModal();
+        return;
+      }
+      pinInput.value = '';
+      pinModal.classList.remove('hidden');
+      pinModal.classList.add('flex');
+      setTimeout(() => pinInput.focus(), 60);
+    }
+
+    document.getElementById('openCreatorBtn').addEventListener('click', triggerOpenCreatorFlow);
+
+    document.getElementById('closePinModalBtn').addEventListener('click', () => {
+      pinModal.classList.add('hidden');
+      pinModal.classList.remove('flex');
+    });
+
+    pinModal.addEventListener('click', (e) => {
+      if (e.target === pinModal) {
+        pinModal.classList.add('hidden');
+        pinModal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('pinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (pinInput.value.trim() === creatorPin) {
+        isCreatorUnlocked = true;
+        pinModal.classList.add('hidden');
+        pinModal.classList.remove('flex');
+        openCreatorModal();
+      } else {
+        pinInput.classList.remove('animate-shake');
+        void pinInput.offsetWidth;
+        pinInput.classList.add('animate-shake');
+        showToast('❌ PIN incorrecto. Intenta de nuevo.');
+      }
+    });
+
+    function openCreatorModal() {
+      renderCreatorDayPills();
+      loadEditorFieldsForDay(selectedEditorDayIndex);
+      loadPortadaFieldsIntoEditor();
+      updateEstimatedFileSize();
+      creatorModal.classList.remove('hidden');
+      creatorModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCreatorModal() {
+      creatorModal.classList.add('hidden');
+      creatorModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeCreatorModalBtn').addEventListener('click', closeCreatorModal);
+    creatorModal.addEventListener('click', (e) => {
+      if (e.target === creatorModal) closeCreatorModal();
+    });
+
+    document.querySelectorAll('.creator-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetTab = btn.dataset.tab;
+        document.querySelectorAll('.creator-tab-btn').forEach((b) => {
+          const active = b.dataset.tab === targetTab;
+          b.className = active
+            ? 'creator-tab-btn px-4 py-2 rounded-xl bg-oro text-noche font-semibold text-xs sm:text-sm transition cursor-pointer'
+            : 'creator-tab-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 font-medium text-xs sm:text-sm transition cursor-pointer';
+        });
+
+        document.getElementById('tabPanelDias').classList.toggle('hidden', targetTab !== 'dias');
+        document.getElementById('tabPanelPortada').classList.toggle('hidden', targetTab !== 'portada');
+        document.getElementById('tabPanelPublicar').classList.toggle('hidden', targetTab !== 'publicar');
+        if (targetTab === 'publicar') updateEstimatedFileSize();
+      });
+    });
+
+    function renderCreatorDayPills() {
+      const container = document.getElementById('creatorDayPills');
+      container.innerHTML = '';
+      let photosCount = 0;
+
+      calendarState.dias.forEach((d, idx) => {
+        const hasPhoto = Boolean(d.foto && d.foto.trim());
+        if (hasPhoto) photosCount++;
+
+        const isSelected = idx === selectedEditorDayIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `relative py-2 px-1 rounded-xl text-xs font-semibold border transition cursor-pointer flex flex-col items-center justify-center ${
+          isSelected
+            ? 'bg-oro text-noche border-oro shadow-md scale-105'
+            : hasPhoto
+              ? 'bg-emerald-950/50 text-emerald-200 border-emerald-400/40 hover:border-oro'
+              : 'bg-white/5 text-slate-200 border-white/15 hover:border-oro/60'
+        }`;
+
+        btn.innerHTML = `
+          <span>${d.dia}</span>
+          <span class="text-[9px] leading-none mt-0.5">${hasPhoto ? '📷' : d.cuponActivo ? '🎟️' : '•'}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          selectedEditorDayIndex = idx;
+          renderCreatorDayPills();
+          loadEditorFieldsForDay(idx);
+        });
+
+        container.appendChild(btn);
+      });
+
+      document.getElementById('photosCountSummary').textContent = `${photosCount}/24 con foto`;
+    }
+
+    function loadEditorFieldsForDay(idx) {
+      const dayObj = calendarState.dias[idx];
+      document.getElementById('editorDayNumberLabel').textContent = dayObj.dia;
+      document.getElementById('inputDayIcon').value = dayObj.icono || '✨';
+      document.getElementById('inputDayDateLabel').value = dayObj.etiquetaFecha || `Noche ${dayObj.dia} • ${dayObj.dia} de Diciembre`;
+      document.getElementById('inputDayTitle').value = dayObj.titulo || '';
+      document.getElementById('inputDayMessage').value = dayObj.mensaje || '';
+      document.getElementById('inputPhotoCaption').value = dayObj.pieFoto || '';
+
+      const couponEnabled = Boolean(dayObj.cuponActivo);
+      document.getElementById('inputCouponEnabled').checked = couponEnabled;
+      document.getElementById('couponFieldsContainer').classList.toggle('hidden', !couponEnabled);
+      document.getElementById('inputCouponTitle').value = dayObj.cuponTitulo || '';
+      document.getElementById('inputCouponDesc').value = dayObj.cuponDesc || '';
+
+      const emptyState = document.getElementById('dropzoneEmptyState');
+      const previewState = document.getElementById('dropzonePreviewState');
+      const previewImg = document.getElementById('editorPhotoPreview');
+      const sizeBadge = document.getElementById('photoSizeBadge');
+
+      if (dayObj.foto && dayObj.foto.trim()) {
+        previewImg.src = dayObj.foto;
+        emptyState.classList.add('hidden');
+        previewState.classList.remove('hidden');
+        const approxKB = Math.round((dayObj.foto.length * 3) / 4 / 1024);
+        sizeBadge.textContent = `Optimizada (${approxKB} KB)`;
+        sizeBadge.className = 'text-[11px] text-emerald-300 font-medium';
+      } else {
+        previewImg.removeAttribute('src');
+        emptyState.classList.remove('hidden');
+        previewState.classList.add('hidden');
+        sizeBadge.textContent = 'Sin foto aún';
+        sizeBadge.className = 'text-[11px] text-slate-400';
+      }
+    }
+
+    function syncDayFieldsToState() {
+      const dayObj = calendarState.dias[selectedEditorDayIndex];
+      dayObj.icono = document.getElementById('inputDayIcon').value.trim() || '✨';
+      dayObj.etiquetaFecha = document.getElementById('inputDayDateLabel').value.trim() || `Noche ${dayObj.dia} • ${dayObj.dia} de Diciembre`;
+      dayObj.titulo = document.getElementById('inputDayTitle').value;
+      dayObj.mensaje = document.getElementById('inputDayMessage').value;
+      dayObj.pieFoto = document.getElementById('inputPhotoCaption').value;
+      dayObj.cuponActivo = document.getElementById('inputCouponEnabled').checked;
+      dayObj.cuponTitulo = document.getElementById('inputCouponTitle').value;
+      dayObj.cuponDesc = document.getElementById('inputCouponDesc').value;
+
+      document.getElementById('couponFieldsContainer').classList.toggle('hidden', !dayObj.cuponActivo);
+
+      persistCalendarState();
+      renderCalendar();
+      renderCreatorDayPills();
+    }
+
+    [
+      'inputDayIcon',
+      'inputDayDateLabel',
+      'inputDayTitle',
+      'inputDayMessage',
+      'inputPhotoCaption',
+      'inputCouponEnabled',
+      'inputCouponTitle',
+      'inputCouponDesc'
+    ].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', syncDayFieldsToState);
+      el.addEventListener('change', syncDayFieldsToState);
+    });
+
+    document.getElementById('previewEditedCardBtn').addEventListener('click', () => {
+      syncDayFieldsToState();
+      const item = calendarState.dias[selectedEditorDayIndex];
+      closeCreatorModal();
+      openDayModal(item);
+    });
+
+    /* ============================================================================
+       6. SUBIDA Y COMPRESIÓN AUTOMÁTICA DE FOTOS
+    ============================================================================ */
+    const photoDropzone = document.getElementById('photoDropzone');
+    const photoFileInput = document.getElementById('photoFileInput');
+
+    function compressImageFile(file, maxWidth = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('Selecciona un archivo de imagen válido.'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('No se pudo procesar la imagen.'));
+          img.src = event.target.result;
+        };
+        reader.onerror = () => reject(new Error('Error leyendo el archivo.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleSelectedPhotoFile(file) {
+      if (!file) return;
+      try {
+        showToast('✨ Optimizando fotografía...');
+        const base64Image = await compressImageFile(file, 900, 0.78);
+        calendarState.dias[selectedEditorDayIndex].foto = base64Image;
+        persistCalendarState();
+        loadEditorFieldsForDay(selectedEditorDayIndex);
+        renderCreatorDayPills();
+        renderCalendar();
+        showToast('📷 ¡Foto agregada y optimizada con éxito!');
+      } catch (err) {
+        showToast(`⚠️ ${err.message}`);
+      }
+    }
+
+    photoDropzone.addEventListener('click', (e) => {
+      if (e.target.closest('#removePhotoBtn')) return;
+      photoFileInput.click();
+    });
+
+    document.getElementById('changePhotoBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      photoFileInput.click();
+    });
+
+    document.getElementById('removePhotoBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      calendarState.dias[selectedEditorDayIndex].foto = '';
+      persistCalendarState();
+      loadEditorFieldsForDay(selectedEditorDayIndex);
+      renderCreatorDayPills();
+      renderCalendar();
+      showToast('🗑️ Foto eliminada de esta noche');
+    });
+
+    photoFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) handleSelectedPhotoFile(file);
+      photoFileInput.value = '';
+    });
+
+    ['dragenter', 'dragover'].forEach((evtName) => {
+      photoDropzone.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        photoDropzone.classList.add('dropzone-active');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach((evtName) => {
+      photoDropzone.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        photoDropzone.classList.remove('dropzone-active');
+      });
+    });
+
+    photoDropzone.addEventListener('drop', (e) => {
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleSelectedPhotoFile(file);
+    });
+
+    /* ============================================================================
+       7. REPRODUCTOR REAL JESSE & JOY (WEB AUDIO API ADSR + AUDIO HTML5)
+    ============================================================================ */
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const musicPanelBtn = document.getElementById('musicPanelBtn');
+    const musicPlayerBar = document.getElementById('musicPlayerBar');
+    const playerPlayPauseBtn = document.getElementById('playerPlayPauseBtn');
+    const playerPlayIcon = document.getElementById('playerPlayIcon');
+    const testNoteBtn = document.getElementById('testNoteBtn');
+    const switchSongBtn = document.getElementById('switchSongBtn');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const volumeValueLabel = document.getElementById('volumeValueLabel');
+    const customAudioEl = document.getElementById('customAudioElement');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicLabel = document.getElementById('musicLabel');
+    const headerEq = document.getElementById('headerEq');
+    const audioLiveStatusBadge = document.getElementById('audioLiveStatusBadge');
+    const audioStatusDot = document.getElementById('audioStatusDot');
+    const audioLiveStatusText = document.getElementById('audioLiveStatusText');
+
+    // Arreglos melódicos inspirados en «Chocolate» y «Un Besito Más» de Jesse & Joy
+    const JESSE_JOY_SONGS = {
+      chocolate: {
+        shortLabel: 'Chocolate',
+        titulo: 'Chocolate — Jesse & Joy (Piano Cálido + Arpegio ADSR)',
+        subtitulo: 'Melodía dulce con acompañamiento polifónico • Dedicado a Neri',
+        ytQuery: 'https://www.youtube.com/results?search_query=Jesse+%26+Joy+Chocolate+oficial',
+        spQuery: 'https://open.spotify.com/search/Jesse%20%26%20Joy%20Chocolate',
+        steps: [
+          { melody: 392.00, arp: [293.66, 392.00, 493.88], dur: 0.45 }, // G4 + G major
+          { melody: 493.88, arp: [392.00, 493.88, 587.33], dur: 0.45 }, // B4
+          { melody: 587.33, arp: [392.00, 493.88, 587.33], dur: 0.55 }, // D5
+          { melody: 523.25, arp: [349.23, 440.00, 523.25], dur: 0.55 }, // C5 + F/C
+          { melody: 493.88, arp: [329.63, 392.00, 493.88], dur: 0.50 }, // B4 + Em
+          { melody: 440.00, arp: [293.66, 369.99, 440.00], dur: 0.50 }, // A4 + D
+          { melody: 392.00, arp: [261.63, 392.00, 493.88], dur: 0.85 }, // G4
+          { melody: 329.63, arp: [261.63, 329.63, 392.00], dur: 0.45 }, // E4 + C
+          { melody: 392.00, arp: [293.66, 392.00, 493.88], dur: 0.45 }, // G4 + G
+          { melody: 493.88, arp: [329.63, 392.00, 493.88], dur: 0.55 }, // B4 + Em
+          { melody: 440.00, arp: [293.66, 369.99, 440.00], dur: 0.55 }, // A4 + D
+          { melody: 392.00, arp: [293.66, 392.00, 493.88], dur: 0.95 }  // G4 final
+        ]
+      },
+      besito: {
+        shortLabel: 'Un Besito Más',
+        titulo: 'Un Besito Más — Jesse & Joy (Piano Cálido + Arpegio ADSR)',
+        subtitulo: 'Melodía emotiva con acompañamiento polifónico • Dedicado a Neri',
+        ytQuery: 'https://www.youtube.com/results?search_query=Jesse+%26+Joy+Un+Besito+Mas+oficial',
+        spQuery: 'https://open.spotify.com/search/Jesse%20%26%20Joy%20Un%20Besito%20Mas',
+        steps: [
+          { melody: 349.23, arp: [261.63, 349.23, 440.00], dur: 0.48 }, // F4 + F
+          { melody: 440.00, arp: [261.63, 349.23, 440.00], dur: 0.48 }, // A4
+          { melody: 523.25, arp: [329.63, 392.00, 523.25], dur: 0.55 }, // C5 + C
+          { melody: 659.25, arp: [329.63, 440.00, 523.25], dur: 0.65 }, // E5 + Am
+          { melody: 587.33, arp: [293.66, 369.99, 440.00], dur: 0.50 }, // D5 + Dm/D
+          { melody: 523.25, arp: [261.63, 349.23, 440.00], dur: 0.50 }, // C5 + F
+          { melody: 440.00, arp: [293.66, 392.00, 493.88], dur: 0.90 }, // A4 + G
+          { melody: 392.00, arp: [293.66, 392.00, 493.88], dur: 0.45 }, // G4
+          { melody: 440.00, arp: [329.63, 392.00, 523.25], dur: 0.45 }, // A4
+          { melody: 523.25, arp: [349.23, 440.00, 523.25], dur: 0.55 }, // C5
+          { melody: 493.88, arp: [293.66, 392.00, 493.88], dur: 0.55 }, // B4
+          { melody: 392.00, arp: [261.63, 392.00, 493.88], dur: 0.95 }  // G4 final
+        ]
+      }
+    };
+
+    let audioCtx = null;
+    let masterGain = null;
+    let isPlayingMusic = false;
+    let musicTimer = null;
+    let stepIndex = 0;
+    let masterVolume = 0.75;
+
+    function getActiveSongConfig() {
+      const key = calendarState.portada.cancionTema === 'besito' ? 'besito' : 'chocolate';
+      return JESSE_JOY_SONGS[key];
+    }
+
+    function setAudioStatusBadge(mode, text) {
+      audioLiveStatusText.textContent = text;
+      if (mode === 'playing') {
+        audioLiveStatusBadge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45';
+        audioStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300 animate-ping';
+      } else if (mode === 'blocked') {
+        audioLiveStatusBadge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-200 border border-rose-400/45';
+        audioStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-300';
+      } else {
+        audioLiveStatusBadge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/15 text-oroBrillante border border-oro/35';
+        audioStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300';
+      }
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(masterVolume * 0.42, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        return audioCtx.resume();
+      }
+      return Promise.resolve();
+    }
+
+    function applyVolumeToOutputs() {
+      volumeValueLabel.textContent = `${Math.round(masterVolume * 100)}%`;
+      customAudioEl.volume = masterVolume;
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(masterVolume * 0.42, audioCtx.currentTime, 0.03);
+      }
+    }
+
+    // Envolvente ADSR limpia para voz de piano cálido + arpegio
+    function triggerAdsrVoice(freq, startTime, attack, decay, sustainLevel, release, peakGain, waveType = 'triangle') {
+      if (!audioCtx || !masterGain) return;
+      const osc = audioCtx.createOscillator();
+      const env = audioCtx.createGain();
+
+      osc.type = waveType;
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      const sustainEnd = startTime + attack + decay + 0.08;
+      const totalEnd = sustainEnd + release;
+
+      env.gain.setValueAtTime(0.0001, startTime);
+      env.gain.linearRampToValueAtTime(peakGain, startTime + attack);
+      env.gain.exponentialRampToValueAtTime(Math.max(0.0002, peakGain * sustainLevel), startTime + attack + decay);
+      env.gain.setValueAtTime(Math.max(0.0002, peakGain * sustainLevel), sustainEnd);
+      env.gain.exponentialRampToValueAtTime(0.0001, totalEnd);
+
+      osc.connect(env);
+      env.connect(masterGain);
+
+      osc.start(startTime);
+      osc.stop(totalEnd + 0.03);
+    }
+
+    function playStepPolyphonic(step) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      // Melodía principal de piano cálido (fundamental + armónico suave)
+      triggerAdsrVoice(step.melody, now, 0.025, 0.14, 0.55, Math.max(0.25, step.dur * 0.75), 0.72, 'triangle');
+      triggerAdsrVoice(step.melody * 2, now, 0.02, 0.10, 0.25, Math.max(0.18, step.dur * 0.45), 0.14, 'sine');
+
+      // Arpegio suave de acompañamiento
+      if (Array.isArray(step.arp)) {
+        const subStep = Math.max(0.11, (step.dur * 0.75) / step.arp.length);
+        step.arp.forEach((arpFreq, idx) => {
+          const offset = idx * subStep;
+          triggerAdsrVoice(arpFreq, now + offset, 0.02, 0.12, 0.42, 0.28, 0.34, 'sine');
+        });
+      }
+    }
+
+    function playTestChord() {
+      ensureAudioContext().then(() => {
+        const now = audioCtx.currentTime;
+        // Acorde dulce Gmaj7 (G4 - B4 - D5 - F#5)
+        [392.00, 493.88, 587.33, 739.99].forEach((freq, i) => {
+          triggerAdsrVoice(freq, now + i * 0.07, 0.02, 0.16, 0.5, 0.55, 0.45, 'triangle');
+        });
+        setAudioStatusBadge(isPlayingMusic ? 'playing' : 'ready', isPlayingMusic ? 'Reproduciendo' : 'Altavoz listo');
+        showToast('🎹 Acorde de prueba reproducido con claridad');
+      }).catch(() => {
+        setAudioStatusBadge('blocked', 'Sin audio si el navegador bloqueó autoplay');
+        showToast('⚠️ Toca la pantalla o revisa el volumen de tu dispositivo.');
+      });
+    }
+
+    function syncMusicPlayerUI() {
+      const song = getActiveSongConfig();
+      const hasCustomAudio = Boolean(calendarState.portada.audioUrl && calendarState.portada.audioUrl.trim());
+
+      musicLabel.textContent = hasCustomAudio
+        ? `Música: ${song.shortLabel} (Audio propio)`
+        : `Música: Jesse & Joy - ${song.shortLabel}`;
+
+      document.getElementById('currentSongTitle').textContent = hasCustomAudio
+        ? `${song.titulo} • Audio propio activo`
+        : song.titulo;
+      document.getElementById('currentSongSubtitle').textContent = hasCustomAudio
+        ? 'Reproduciendo tu archivo o enlace de audio personalizado'
+        : song.subtitulo;
+
+      document.getElementById('openYoutubeSongLink').href = song.ytQuery;
+      document.getElementById('openSpotifySongLink').href = song.spQuery;
+
+      if (isPlayingMusic) {
+        musicIcon.textContent = '🎶';
+        playerPlayIcon.textContent = '❚❚';
+        headerEq.classList.add('eq-playing');
+        setAudioStatusBadge('playing', 'Reproduciendo');
+      } else {
+        musicIcon.textContent = '🎵';
+        playerPlayIcon.textContent = '▶';
+        headerEq.classList.remove('eq-playing');
+        if (audioLiveStatusText.textContent !== 'Sin audio si el navegador bloqueó autoplay') {
+          setAudioStatusBadge('ready', 'Toca para activar sonido');
+        }
+      }
+    }
+
+    function scheduleNextSongStep() {
+      if (!isPlayingMusic) return;
+      const song = getActiveSongConfig();
+      const step = song.steps[stepIndex % song.steps.length];
+      playStepPolyphonic(step);
+      stepIndex++;
+      musicTimer = setTimeout(scheduleNextSongStep, step.dur * 920);
+    }
+
+    function startMusicPlayback() {
+      const customUrl = (calendarState.portada.audioUrl || '').trim();
+      clearTimeout(musicTimer);
+
+      if (customUrl) {
+        if (customAudioEl.src !== customUrl) {
+          customAudioEl.src = customUrl;
+          customAudioEl.loop = true;
+        }
+        customAudioEl.volume = masterVolume;
+        customAudioEl.play().then(() => {
+          isPlayingMusic = true;
+          syncMusicPlayerUI();
+        }).catch(() => {
+          // Si falla el archivo/URL externo, reproduce el sintetizador Jesse & Joy
+          ensureAudioContext().then(() => {
+            isPlayingMusic = true;
+            syncMusicPlayerUI();
+            scheduleNextSongStep();
+          }).catch(() => {
+            isPlayingMusic = false;
+            setAudioStatusBadge('blocked', 'Sin audio si el navegador bloqueó autoplay');
+            syncMusicPlayerUI();
+          });
+        });
+        return;
+      }
+
+      ensureAudioContext().then(() => {
+        isPlayingMusic = true;
+        syncMusicPlayerUI();
+        scheduleNextSongStep();
+      }).catch(() => {
+        isPlayingMusic = false;
+        setAudioStatusBadge('blocked', 'Sin audio si el navegador bloqueó autoplay');
+        syncMusicPlayerUI();
+      });
+    }
+
+    function stopMusicPlayback() {
+      isPlayingMusic = false;
+      clearTimeout(musicTimer);
+      customAudioEl.pause();
+      syncMusicPlayerUI();
+    }
+
+    function toggleMusicPlayback() {
+      if (isPlayingMusic) {
+        stopMusicPlayback();
+      } else {
+        startMusicPlayback();
+      }
+    }
+
+    musicToggleBtn.addEventListener('click', toggleMusicPlayback);
+    playerPlayPauseBtn.addEventListener('click', toggleMusicPlayback);
+    testNoteBtn.addEventListener('click', playTestChord);
+
+    volumeSlider.addEventListener('input', (e) => {
+      masterVolume = Number(e.target.value) / 100;
+      applyVolumeToOutputs();
+    });
+
+    musicPanelBtn.addEventListener('click', () => {
+      musicPlayerBar.classList.toggle('hidden');
+    });
+
+    switchSongBtn.addEventListener('click', () => {
+      calendarState.portada.cancionTema =
+        calendarState.portada.cancionTema === 'chocolate' ? 'besito' : 'chocolate';
+      stepIndex = 0;
+      const selectEl = document.getElementById('selectSongPreset');
+      if (selectEl) selectEl.value = calendarState.portada.cancionTema;
+      syncMusicPlayerUI();
+      persistCalendarState();
+      if (isPlayingMusic) {
+        clearTimeout(musicTimer);
+        scheduleNextSongStep();
+      }
+      showToast(`🎶 Tema cambiado a: ${getActiveSongConfig().shortLabel}`);
+    });
+
+    /* ============================================================================
+       8. PORTADA, AUDIO PERSONALIZADO, PIN Y EXPORTACIÓN PARA GITHUB
+    ============================================================================ */
+    function loadPortadaFieldsIntoEditor() {
+      document.getElementById('inputHeroOverline').value = calendarState.portada.sobretitulo;
+      document.getElementById('inputHeroTitle').value = calendarState.portada.titulo;
+      document.getElementById('inputHeroSubtitle').value = calendarState.portada.subtitulo;
+      document.getElementById('inputHeroDescription').value = calendarState.portada.descripcion;
+      document.getElementById('inputModalSignature').value = calendarState.portada.firma;
+      document.getElementById('inputCreatorPin').value = creatorPin;
+      document.getElementById('selectSongPreset').value = calendarState.portada.cancionTema || 'chocolate';
+      document.getElementById('inputCustomAudioUrl').value = (calendarState.portada.audioUrl && !calendarState.portada.audioUrl.startsWith('data:'))
+        ? calendarState.portada.audioUrl
+        : '';
+      updateCustomAudioStatusLabel();
+    }
+
+    function syncPortadaFieldsToState() {
+      calendarState.portada.sobretitulo = document.getElementById('inputHeroOverline').value;
+      calendarState.portada.titulo = document.getElementById('inputHeroTitle').value;
+      calendarState.portada.subtitulo = document.getElementById('inputHeroSubtitle').value;
+      calendarState.portada.descripcion = document.getElementById('inputHeroDescription').value;
+      calendarState.portada.firma = document.getElementById('inputModalSignature').value;
+      calendarState.portada.piePagina = `Con todo mi amor • ${calendarState.portada.subtitulo} ❤️`;
+      calendarState.portada.cancionTema = document.getElementById('selectSongPreset').value || 'chocolate';
+
+      const typedUrl = document.getElementById('inputCustomAudioUrl').value.trim();
+      if (typedUrl) {
+        calendarState.portada.audioUrl = typedUrl;
+      } else if (calendarState.portada.audioUrl && !calendarState.portada.audioUrl.startsWith('data:')) {
+        calendarState.portada.audioUrl = '';
+      }
+
+      applyPortadaTexts();
+      syncMusicPlayerUI();
+      persistCalendarState();
+    }
+
+    [
+      'inputHeroOverline',
+      'inputHeroTitle',
+      'inputHeroSubtitle',
+      'inputHeroDescription',
+      'inputModalSignature',
+      'selectSongPreset',
+      'inputCustomAudioUrl'
+    ].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', syncPortadaFieldsToState);
+      el.addEventListener('change', syncPortadaFieldsToState);
+    });
+
+    function updateCustomAudioStatusLabel() {
+      const statusEl = document.getElementById('customAudioStatus');
+      if (!statusEl) return;
+      if (calendarState.portada.audioUrl && calendarState.portada.audioUrl.startsWith('data:')) {
+        statusEl.textContent = '✓ Archivo de audio incrustado en Base64 para GitHub';
+        statusEl.className = 'text-[11px] text-emerald-300 font-medium';
+      } else if (calendarState.portada.audioUrl) {
+        statusEl.textContent = '✓ URL de audio configurada';
+        statusEl.className = 'text-[11px] text-emerald-300 font-medium';
+      } else {
+        statusEl.textContent = 'Usando sintetizador polifónico en Web Audio API';
+        statusEl.className = 'text-[11px] text-slate-400';
+      }
+    }
+
+    document.getElementById('inputCustomAudioFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 3 * 1024 * 1024) {
+        showToast('⚠️ Usa un audio menor a 3 MB para mantener el index.html ligero.');
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        calendarState.portada.audioUrl = ev.target.result;
+        document.getElementById('inputCustomAudioUrl').value = '';
+        updateCustomAudioStatusLabel();
+        syncMusicPlayerUI();
+        persistCalendarState();
+        showToast('🎶 ¡Audio cargado y listo para exportar!');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('clearCustomAudioBtn').addEventListener('click', () => {
+      calendarState.portada.audioUrl = '';
+      document.getElementById('inputCustomAudioUrl').value = '';
+      customAudioEl.pause();
+      customAudioEl.removeAttribute('src');
+      updateCustomAudioStatusLabel();
+      syncMusicPlayerUI();
+      persistCalendarState();
+      showToast('🎹 Volvimos al sintetizador de Jesse & Joy');
+    });
+
+    document.getElementById('savePinBtn').addEventListener('click', () => {
+      const newPin = document.getElementById('inputCreatorPin').value.trim();
+      if (newPin.length < 4) {
+        showToast('⚠️ El PIN debe tener al menos 4 dígitos.');
+        return;
+      }
+      creatorPin = newPin;
+      localStorage.setItem(STORAGE_KEYS.CREATOR_PIN, creatorPin);
+      showToast('🔐 PIN actualizado correctamente');
+    });
+
+    function buildStandaloneHtmlForGithub() {
+      const payload = {
+        portada: calendarState.portada,
+        dias: calendarState.dias,
+        pin: creatorPin
+      };
+      const safeJson = JSON.stringify(payload).replace(/<\/script>/gi, '<\\/script>');
+      const docClone = document.documentElement.cloneNode(true);
+
+      const cloneGrid = docClone.querySelector('#calendarGrid');
+      if (cloneGrid) cloneGrid.innerHTML = '';
+
+      ['#dayModal', '#creatorModal', '#pinModal'].forEach((sel) => {
+        const node = docClone.querySelector(sel);
+        if (node) {
+          node.classList.add('hidden');
+          node.classList.remove('flex');
+        }
+      });
+
+      const cloneBody = docClone.querySelector('body');
+      if (cloneBody) cloneBody.style.overflow = '';
+
+      const embeddedNode = docClone.querySelector('#embeddedCalendarData');
+      if (embeddedNode) embeddedNode.textContent = safeJson;
+
+      return '<!DOCTYPE html>\n' + docClone.outerHTML;
+    }
+
+    function updateEstimatedFileSize() {
+      const el = document.getElementById('estimatedFileSize');
+      if (!el) return;
+      const jsonSize = JSON.stringify(calendarState).length;
+      const totalKB = Math.round((jsonSize + 48000) / 1024);
+      el.textContent = `Tamaño estimado del archivo: ~${totalKB} KB`;
+    }
+
+    function triggerFileDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    document.getElementById('downloadGithubHtmlBtn').addEventListener('click', () => {
+      const fullHtml = buildStandaloneHtmlForGithub();
+      triggerFileDownload('index.html', fullHtml, 'text/html;charset=utf-8');
+      showToast('🚀 ¡Descargado! Sube este index.html a tu repositorio de GitHub.');
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const backupObj = { portada: calendarState.portada, dias: calendarState.dias };
+      triggerFileDownload('respaldo-calendario-neri.json', JSON.stringify(backupObj, null, 2), 'application/json');
+      showToast('📤 Respaldo .json descargado');
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!imported || !Array.isArray(imported.dias) || imported.dias.length !== 24) {
+            throw new Error('El archivo no tiene el formato válido de 24 días.');
+          }
+          calendarState.portada = { ...DEFAULT_PORTADA, ...(imported.portada || {}) };
+          calendarState.dias = imported.dias;
+          persistCalendarState();
+          applyPortadaTexts();
+          syncMusicPlayerUI();
+          renderCalendar();
+          renderCreatorDayPills();
+          loadEditorFieldsForDay(selectedEditorDayIndex);
+          loadPortadaFieldsIntoEditor();
+          showToast('📥 ¡Respaldo importado correctamente!');
+        } catch (err) {
+          showToast(`⚠️ Error al importar: ${err.message}`);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('resetAllDataBtn').addEventListener('click', () => {
+      calendarState = {
+        portada: { ...DEFAULT_PORTADA },
+        dias: JSON.parse(JSON.stringify(DEFAULT_DIAS))
+      };
+      localStorage.removeItem(STORAGE_KEYS.CUSTOM_DATA);
+      applyPortadaTexts();
+      syncMusicPlayerUI();
+      renderCalendar();
+      renderCreatorDayPills();
+      loadEditorFieldsForDay(selectedEditorDayIndex);
+      loadPortadaFieldsIntoEditor();
+      showToast('↺ Plantilla restaurada a los valores iniciales');
+    });
+
+    /* ============================================================================
+       9. CONTROLES AUXILIARES (VISTA PREVIA, REINICIO Y ATAJO CTRL/CMD+E)
+    ============================================================================ */
+    const previewModeBtn = document.getElementById('previewModeBtn');
+    const previewModeStatus = document.getElementById('previewModeStatus');
+
+    previewModeBtn.addEventListener('click', () => {
+      previewAllMode = !previewAllMode;
+      previewModeStatus.textContent = previewAllMode ? 'Activada' : 'Desactivada';
+      previewModeStatus.className = previewAllMode
+        ? 'font-semibold text-emerald-300'
+        : 'font-semibold text-amber-300';
+      renderCalendar();
+      showToast(
+        previewAllMode
+          ? '🔓 Vista previa activada: todas las noches están disponibles'
+          : '🔒 Vista previa desactivada: calendario según fecha de diciembre'
+      );
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      openedDays = [];
+      savedHearts = [];
+      localStorage.removeItem(STORAGE_KEYS.OPENED_DAYS);
+      localStorage.removeItem(STORAGE_KEYS.SAVED_HEARTS);
+      renderCalendar();
+      showToast('↺ Sobres reiniciados como nuevos');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        triggerOpenCreatorFlow();
+        return;
+      }
+      if (e.key === 'Escape') {
+        if (!pinModal.classList.contains('hidden')) {
+          pinModal.classList.add('hidden');
+          pinModal.classList.remove('flex');
+        } else if (!creatorModal.classList.contains('hidden')) {
+          closeCreatorModal();
+        } else if (!dayModal.classList.contains('hidden')) {
+          closeDayModal();
+        }
+      }
+    });
+
+    /* ============================================================================
+       10. ANIMACIÓN DE NIEVE Y DESTELLOS DORADOS
+    ============================================================================ */
+    const snowCanvas = document.getElementById('snowCanvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    const sparkleCanvas = document.getElementById('sparkleCanvas');
+    const sparkleCtx = sparkleCanvas.getContext('2d');
+
+    let snowflakes = [];
+    let sparkles = [];
+
+    function resizeCanvases() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      sparkleCanvas.width = window.innerWidth;
+      sparkleCanvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      snowflakes = [];
+      const count = Math.min(75, Math.floor(window.innerWidth / 16));
+      for (let i = 0; i < count; i++) {
+        snowflakes.push({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: Math.random() * 2.4 + 0.8,
+          speedY: Math.random() * 0.65 + 0.25,
+          speedX: (Math.random() - 0.5) * 0.35,
+          opacity: Math.random() * 0.55 + 0.2
+        });
+      }
+    }
+
+    function triggerGoldenBurst() {
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+      for (let i = 0; i < 48; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1.8;
+        sparkles.push({
+          x: centerX,
+          y: centerY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          size: Math.random() * 3.5 + 1.5,
+          alpha: 1,
+          color: Math.random() > 0.35 ? '#f6d365' : '#ffebb0'
+        });
+      }
+    }
+
+    function animateCanvases() {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowflakes.forEach((f) => {
+        f.y += f.speedY;
+        f.x += f.speedX;
+        if (f.y > snowCanvas.height) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width) f.x = 0;
+        if (f.x < 0) f.x = snowCanvas.width;
+
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(255, 248, 231, ${f.opacity})`;
+        snowCtx.fill();
+      });
+
+      sparkleCtx.clearRect(0, 0, sparkleCanvas.width, sparkleCanvas.height);
+      sparkles = sparkles.filter((s) => s.alpha > 0.02);
+      sparkles.forEach((s) => {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.06;
+        s.alpha *= 0.96;
+
+        sparkleCtx.save();
+        sparkleCtx.globalAlpha = s.alpha;
+        sparkleCtx.fillStyle = s.color;
+        sparkleCtx.beginPath();
+        sparkleCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        sparkleCtx.fill();
+        sparkleCtx.restore();
+      });
+
+      requestAnimationFrame(animateCanvases);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      initSnow();
+    });
+
+    window.addEventListener('load', () => {
+      loadInitialData();
+      applyPortadaTexts();
+      applyVolumeToOutputs();
+      syncMusicPlayerUI();
+      resizeCanvases();
+      initSnow();
+      renderCalendar();
+      animateCanvases();
+    });
+  </script>
+</body>
+</html>
