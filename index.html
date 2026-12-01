@@ -1,0 +1,89 @@
+
+-- TABLA DE REGALOS
+create table public.regalos (
+  dia integer primary key check (dia between 1 and 24),
+  titulo text default '',
+  mensaje text default '',
+  foto_url text default '',
+  musica_url text default '',
+  actualizado timestamptz default now()
+);
+
+-- CREAR LOS 24 DÍAS
+insert into public.regalos (dia)
+select generate_series(1,24);
+
+-- TABLA DE ADMINISTRADORES
+create table public.admins (
+  user_id uuid primary key references auth.users(id)
+);
+
+-- SEGURIDAD
+alter table public.regalos enable row level security;
+alter table public.admins enable row level security;
+
+create policy "Calendario visible"
+on public.regalos for select
+using (true);
+
+create policy "Solo Emi puede editar"
+on public.regalos for all
+to authenticated
+using (
+ exists (
+  select 1 from public.admins
+  where user_id = auth.uid()
+ )
+)
+with check (
+ exists (
+  select 1 from public.admins
+  where user_id = auth.uid()
+ )
+);
+
+create policy "Admin consulta su cuenta"
+on public.admins for select
+to authenticated
+using (user_id = auth.uid());
+
+-- ALMACENAMIENTO DE FOTOS
+insert into storage.buckets (id, name, public)
+values ('fotos-neri', 'fotos-neri', true);
+
+create policy "Fotos visibles"
+on storage.objects for select
+using (bucket_id = 'fotos-neri');
+
+create policy "Emi sube fotos"
+on storage.objects for insert
+to authenticated
+with check (
+ bucket_id = 'fotos-neri'
+ and exists (
+  select 1 from public.admins
+  where user_id = auth.uid()
+ )
+);
+
+create policy "Emi actualiza fotos"
+on storage.objects for update
+to authenticated
+using (
+ bucket_id = 'fotos-neri'
+ and exists (
+  select 1 from public.admins
+  where user_id = auth.uid()
+ )
+);
+
+create policy "Emi elimina fotos"
+on storage.objects for delete
+to authenticated
+using (
+ bucket_id = 'fotos-neri'
+ and exists (
+  select 1 from public.admins
+  where user_id = auth.uid()
+ )
+);
